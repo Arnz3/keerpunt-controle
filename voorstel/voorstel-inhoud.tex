@@ -56,6 +56,45 @@ In de literatuur kregen de keerpunten vooral aandacht om de prestaties te verbet
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
+Dit onderzoek is een experimenteeVjl onderzoek met een proof of concept. Het combineert een literatuurstudie met verzamelen van eigen data en het ontwikkelen van een computervisie model. Achteraf vergelijken we de keuzes van het model met wat een keerpuntrechter zou beslissen. Het onderzoek is opgesplits in verschillende fases.
+
+\subsection{Verdiepende literatuurstudie}
+De literatuurstudie uit hoofdstuk 2 wordt uitgebreidt. Vooraleer we aan dit onderzoek uitvoeren kunnen we enkele vragen als deels of volledig beantwoorden aan de hand van een literatuurstudie. Eerst en vooral moet de defintie van een foutief schoolslagkeerpunt goed vastlegd worden. Een interview met een ervaren official zal hier zeker van pas komen. Ondervindingen uit andere studies kunnen ons op weg helpen hoe we de camera het best plaatsen. Limieten en voordelen van andere systemen moeten grondig onderzocht worden zodat we een goed architectuur kunnen samenstellen voor het systeem.
+
+\subsection{Camera opstelling en dataverzameling}
+Eerst worden testopnames gemaakt om de camerapositie en de framerate te bepalen. Drie configurties worden vergeleken, onder het water, boven het water en een camera schuin boven het water aan de zijkant. Daarbij worden framerates van 30, 60, 120 en 240 fps getest. Er wordt gewerkt met betaalbare actiecameras, zodat het systeem ook haalbaar blijft voor clubs.
+
+Zwemmers van een club voeren daarna een reeks schoolslagkeerpunten uit.
+\begin{itemize}
+    \item Reglementaire keerpunten
+    \item aantikken met één hand
+    \item aantikken met op elkaar gestapelde handen
+    \item niet gelijktijdig aantikken met klein en groot tijdsverschil
+\end{itemize}
+
+Door de fouten te laten naspelen ontstaat een evenwichtige dataset, ondanks dat de echte fouten in wedstrijden zeldzaam zijn. Elke opname wordt frame per frame gelabeld met behulp van een labelling tool. Enkele frames worden handmatig gelabelled, daarna proberen we de rest automatisch te laten labelen door geavanceerde modellen.
+
+Alle beelden worden veilig opgeslagen en enkel gebruikt binnen dit onderzoek, in overeenstemming met de AVG. De zwemmer, de club en het zwembad geven op voorhand toestemming
+
+
+\subsection{Ontwikkelen van een proof of Concept}
+Het syteem wordt gebouwt als pipeline in Python. Op deze manier kunnen we het model of modellen makkelijk opnieuw trainen indien de data veranderd. Er worden 2 methoden vergeleken. 
+
+Als eerste wordt het systeem opgesplits in een pipeline met vier taken. 
+\begin{enumerate}
+    \item Eerst en vooral het tracken en detecteren van de zwemmer bij de muur, met een objectdetector zoals YOLO. Ten slotte hoeft het model enkel maar te controleren als er een zwemmer een keerpunt doet.
+    \item Daarna doen we een pose estimation van de bovenste ledematen, met nadruk op de keypoints die de polsen en handen voorstellen. Er wordt vertrokken van een vooraf getrained model zoals opnieuw YOLO of ViTPose en onderzocht als we dit model kunnen finetunen op SwimXYZ en een deel op eigen data \autocite{Fiche2023}.
+    \item Vervolgens word per hand het frame bepaald waarbij deze de muur raakt, op basis van de positie van de keypoints ten opzichte van de lijn van de muur in combinatie met snelheid. 
+    \item Als laatste wordt het tijdsverschil berekend tussen de twee aanraakmomenten en vergelijken met een threshold. De afstand tussen beide handen bepaalt of ze gescheiden zijn. Het systeem geeft een beslissing met de uitleg waarom deze beslissing werd genomen.
+\end{enumerate}
+
+\subsection{Vergelijking van aanpak}
+Als alternatief op de regelgebaseerde aanpak wordt een end-to-end classificatie model getraind die rechtstreeks bepaald als een schoolslagkeerpunt reglementair is of niet. Hiervoor wordt een volledig convolutioneel neuraal netwerk opgesteld om het trainen vlot te laten verlopen. Beide aanpakken worden op dezelfde test-set vergeleken op nauwkeurigheid, op de hoeveelheid trainingsdata die ze nodig hebben, op inference time en ook op explainability. Dat laatste is belangrijk omdat een official moet kunnen begrijpen waarom het systeem keerpunten afkeurt. 
+
+\subsection{Evaluatie}
+
+\subsection{Rapportering}
+
 
 
 %---------- Verwachte resultaten ----------------------------------------------
