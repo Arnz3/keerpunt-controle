@@ -50,7 +50,7 @@ Video analyse wordt in het zwemmen al lang gebruikt, maar worden meestal nog met
 Voor een analyse van de handen is het analyseren van de slagfrequentie of tracking van de zwemmer niet genoeg. Er moet een schatting gemaakt worden van hoe de zwemmer in het water ligt met behulp van zogenaamde pose estimation modellen. Dat is in het water moeilijk door reflecties, spatwater en luchtbellen. Bovendien was er lange tijd geen pulbieke dataset beschikbaar van zwemmers in het water om deze modellen op te trainen. \textcite{Fiche2023} pakten dit probleem aan door een syntetische dataset te creeren van 11 520 videos en 3.4 miljoen frames met annotaties. Daarna gebruikten ze deze dataset om ViTPose, een bestaant pose estimation model, te finetunen voor zwemmers. Dit model was dan ook meer accuraat op het inschatten van het skelet van zwemmers. \autocite{Fiche2023}
 
 \subsubsection{Analyse van keerpunten}
-
+In de literatuur kregen de keerpunten vooral aandacht om de prestaties te verbeteren. \textcite{Chakravorti2012} combineerden een druk gevoelige mat met beeld analyse via computer vision modellen om de contacttijd van de zwemmers met de muur te optimaliseren bij tuimelkeerpunten. Daarnaast werden posititie en kracht ook geanalyseert met behulp van de druk gevoelige mat. \textcite{Tran2026} gebruikten dan eerder weer drone beelden om af te leiden hoe de zwemmer reageert met de muur. Sytemen met trackers zijn kunnen ook het keerpunt analyseren maar zijn verboden op wedstrijden en zeggen niets over de positie van de handen \autocite{zwemfed2025}.
 
 
 %---------- Methodologie ------------------------------------------------------
