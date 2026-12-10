@@ -14,13 +14,13 @@
 
 \section{Inleiding}%
 \label{sec:inleiding}
-Bij een zwemwedstrijd bepaald niet alleen de eindtijden de uitslag, maar ook als de zwemmer zich tijds de race aan de regelementen houdt. Keerpunten zijn hierbij belangrijke momenten, hierbij keert de zwemmer zich op het einde van het bad om zo terug te zwemmen. Daardoor is een grote marge voor fouten, vaak onopzettelijk en heel minimaal. Het zwemregelement schrijft dat bij schoolslag en vlinderslag de handen gescheiden en gelijktijdig de muur moeten aantikken, op, boven of onder het water. \autocite{zwemfed2025} 
+Bij een zwemwedstrijd bepalen niet alleen de eindtijden de uitslag, maar ook als de zwemmer zich tijdens de race aan de regelementen houdt. Keerpunten zijn hierbij belangrijke momenten, hierbij keert de zwemmer zich op het einde van het bad om zo terug te zwemmen. Daardoor is een grote marge voor fouten, vaak onopzettelijk en heel minimaal. Het zwemregelement schrijft dat bij schoolslag en vlinderslag de handen gescheiden en gelijktijdig de muur moeten aantikken, op, boven of onder het water. \autocite{zwemfed2025} 
 
-Of het keerpunt reglementair verloopt wordt bewaakt door de keerpuntrechter in elke baan. Deze kijken vanaf de kant met het blote oog mee. Dat is geen gemakkelijke taak want de aantik duurt maar een fractie van een seconde. Daarnaast gebeurt dit meestal onderwater en is het zicht onduidelijk door de reflectie op het wateroppervlak. Bovendien zijn er bij amateur wedstrijden meestal maar één of twee keerpuntrechters aanwezig door een tekort aan vrijwilligers. Deze kunnen onmogelijk bij een nek aan nek race elk baan controlleren. 
+Of het keerpunt reglementair verloopt wordt bewaakt door de keerpuntrechter in elke baan. Deze kijken vanaf de kant met het blote oog mee. Dat is geen gemakkelijke taak want de aantik duurt maar een fractie van een seconde. Daarnaast gebeurt dit meestal onderwater en is het zicht onduidelijk door de reflectie op het wateroppervlak. Bovendien zijn er bij amateur wedstrijden meestal maar één of twee keerpuntrechters aanwezig door een tekort aan vrijwilligers. Deze kunnen onmogelijk bij een nek aan nek race elke baan observeren. 
 
 Een dyskwalificatie moet gebaseerd zijn op wat een official heeft waargenomen, bij twijfel krijgt de zwemmer het voordeel \autocite{zwemfed2025}. Hierdoor blijven twijfelachtige overtredingen onbestraft, terwijl ook onterechte diskwalificaties voorkomen door onervaren officials. Video review kan dit opvangen maar daarvoor moet de wedstrijd gecapteert worden wat bij amateurwedstrijden meestal niet het geval is. 
 
-In andere sporten hebben dergelijke systemen de beslissingen van scheidsrechters verbeterd. Na de invoering van de VAR in het voetbal is het aantal correcte beslissingen gestegen van 92.1\% naar 98.3\% \autocite{Spitz2021}. Momenteel worden computervisie systemen bij het zwemmen enkel gebruikt om prestaties te verbeteren \autocite{Hall2020}.
+In andere sporten hebben dergelijke systemen de beslissingen van scheidsrechters verbeterd. Na de invoering van de VAR in het voetbal is het aantal correcte beslissingen gestegen naar bijna 100\% \autocite{Spitz2021}. Momenteel worden computervisie systemen bij het zwemmen enkel gebruikt om prestaties te verbeteren \autocite{Hall2020}.
 
 Deze bachelorproef wil onderzoeken als dit gebruikt kan worden om het naleven van de regels te analyseren. De concrete onderzoeksvraag luid: *Hoe nauwkeurig kan een computer-vision-systeem onregelmatige keerputnen bij schoolslag detecteren*. Het onderzoek beperkt zich bewust tot het schoolslagkeerpunt, omdat de fout daar duidelijk meetbaar is, aantikken met twee handen of gelijktijdig.
 
@@ -29,48 +29,36 @@ Deze bachelorproef wil onderzoeken als dit gebruikt kan worden om het naleven va
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderVjzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\subsection{Reglementair kader}
+\label{ssec:reglementair_kader}
+De regelementen voor zwemwedstrijden worden internationaal vastgelegd door World Aquatics.In Vlaanderen wordt dit overgenomen door het Vlaams sportcomité met enkele aanvullingen en uitzonderingen \autocite{zwemfed2025}. Voor schoolslag en vlinderslag geldt dezelfde regel bij keerputnen en aankomsten, de aantik gebeurt met beide handen, gescheiden en gelijktijdig, op, boven of onder het water. De Vlaamse aanvullingen verduidelijken dat gescheiden betekent dat de handen niet op elkaar gestapeld mogen zijn. Het is ook niet noodzakelijk dat er ruimte tussen de handen te zien is. Wat is gelijktijdig precies inhoudt, wordt niet in een tijdsmarge uitgedrukt \autocite{zwemfed2025}.
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+Een waarneming van een jurylid is aan strikte voorwaarden gebonden. Het regelement stelt dat een diskwalificatie van een zwemmer gebaseerd moet zijn op een persoonlijke waarneming van een jurylid. Een overtredingen wordt alleen gemeld bij 100\% zekerheid, bij een twijfel geval krijgt de zwemmer altijd het voordeel van de twijfel \autocite{zwemfed2025}. Daarnaast komen soms ook foute beslissingen voor.
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+Videoreview kan deze fouten opvangen, maar is beperkt beschikbaar. In Amerika worden enkel zeer nauwkeurige systemen gebruikt die geleverd worden door profesionele firmas. Deze systemen worden ook enkel maar ingezet op grote wedstrijden, zoals Olympische Spelen \autocite{KingAquatic}. Ook de NCAA laat sinds 2025 real-time video met onderwatercamera's toe om overtredingen vast te stellen. Er is dus een groeiende bereidheid om technologie te gebruiken, maar voor het brede publiek bestaat nog geen betaalbare oplossing.
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+\subsection{Technologische ondersteuning bij het jureren in andere sporten}
+In andere sporten is technologische ondersteuning bij het jureren al ingeburgerd. De bekendste toepassing is de Video Assistent Referee (VAR) in het voetbal. In een study van 2195 wedstrijden in 13 landen Stelden \textcite{Spitz2021} vast dat de nauwkeurigheid van beslissingen steeg van 92,1\% naar 98,3\%.  
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
+Tegelijk toont een onderzoek van de Universiteit van Bath met 3D motion capture aan dat deelnemers het moment waarop de bal getrapt werd gemiddeld 132 milliseconden te laat inschatten. Zo werd ook aangetoont dat cameras met een hogere framerate de nauwkeurigheid verbeteren \autocite{Sol2022}. Voor een regel die over tegelijktijdigheid gaat, zoals het schoolslagkeerpunt, is de framerate van de camera dus een belangrijke ontwerpkeuze.
 
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
+\subsection{Computer vision in het zwemmen}
+\subsubsection{Detectie en Tracking}
+Video analyse wordt in het zwemmen al lang gebruikt, maar worden meestal nog met de hand bijgehouden. \textcite{Hall2020} wijzen erop dat de statistieken die coaches gebruiken, zoals slaglengte en snelheid, meestal uit manuele analyse van video komen. Met DeepDASH stellen ze een deeplearning systeem voor dat deze analyse automatiseert. Waaronder het detecteren van het hoofd, startframe van de slag, tracken van de zwemmer gedurende de hele race en de positie van het hoofd mappen in de 3D zwembad ruimte. Het is eens systeem van 2 fases, waar in beide fase een volledig convolutioneel neural network wordt gebruikt. Een vergelijkbaar systeem is dat van \textcite{Woinoski2021} waar de slagfrequentie van de zwemmer wordt geanalyseert vanuit een bovenaanzicht. Technieken in deze papers kunnen gebruikt worden als basis voor dit onderzoek.
 
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
+\subsubsection{Pose estimation modellen}
+Voor een analyse van de handen is het analyseren van de slagfrequentie of tracking van de zwemmer niet genoeg. Er moet een schatting gemaakt worden van hoe de zwemmer in het water ligt met behulp van zogenaamde pose estimation modellen. Dat is in het water moeilijk door reflecties, spatwater en luchtbellen. Bovendien was er lange tijd geen pulbieke dataset beschikbaar van zwemmers in het water om deze modellen op te trainen. \textcite{Fiche2023} pakten dit probleem aan door een syntetische dataset te creeren van 11 520 videos en 3.4 miljoen frames met annotaties. Daarna gebruikten ze deze dataset om ViTPose, een bestaant pose estimation model, te finetunen voor zwemmers. Dit model was dan ook meer accuraat op het inschatten van het skelet van zwemmers. \autocite{Fiche2023}
+
+\subsubsection{Analyse van keerpunten}
+
+
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
-
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
-
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
-
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
-
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
-
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
-
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
-
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
-
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
 
