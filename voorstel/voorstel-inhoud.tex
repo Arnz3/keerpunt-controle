@@ -32,7 +32,7 @@ Dit wordt onderzocht aan de hand van de volgende deelvragen:
 
 \subsection{Reglementair kader}
 \label{ssec:reglementair_kader}
-De reglementen voor zwemwedstrijden worden internationaal vastgelegd door World Aquatics. In Vlaanderen worden ze overgenomen door het Vlaams sportcomité, met enkele aanvullingen en uitzonderingen~\autocite{zwemfed2025}. Voor schoolslag en vlinderslag geldt dezelfde regel bij keerpunten en aankomsten: de aantik gebeurt met beide handen, gescheiden en gelijktijdig, op, boven of onder het water. De Vlaamse aanvullingen verduidelijken dat gescheiden betekent dat de handen niet op elkaar gestapeld mogen zijn. Het is ook niet noodzakelijk dat er ruimte tussen de handen te zien is. Wat gelijktijdig precies inhoudt, wordt niet in een tijdsmarge uitgedrukt~\autocite{zwemfed2025}.
+De reglementen voor zwemwedstrijden worden internationaal vastgelegd door World Aquatics. In Vlaanderen worden ze overgenomen door het Vlaams sportcomité, met enkele aanvullingen en uitzonderingen~\autocite{zwemfed2025}. Voor schoolslag en vlinderslag geldt dezelfde regel bij keerpunten en aankomsten: de aantik gebeurt met beide handen, gescheiden en gelijktijdig, op, boven of onder het water. De Vlaamse aanvullingen verduidelijken dat gescheiden betekent dat de handen niet op elkaar gestapeld mogen zijn. Het is ook niet noodzakelijk dat er ruimte tussen de handen te zien is. Wat gelijktijdig precies inhoudt, wordt niet in een tijdsmarge uitgedrukt~\autocite{zwemfed2025}. In de praktijk raken twee handen de muur nooit op exact hetzelfde moment. Voor een automatisch systeem is het daarom nodig om te bepalen hoe groot het tijdsverschil tussen beide aantikmomenten maximaal mag zijn om nog als gelijktijdig te gelden. Een logisch vertrekpunt is dan de grens van de menselijke waarneming, die tussen de 20 en 40 milliseconden ligt~\autocite{Kanabus2002}.
 
 Een waarneming van een jurylid is aan strikte voorwaarden gebonden. Het reglement stelt dat een diskwalificatie van een zwemmer gebaseerd moet zijn op een persoonlijke waarneming van een jurylid. Een overtreding wordt alleen gemeld bij 100\% zekerheid; bij een twijfelgeval krijgt de zwemmer altijd het voordeel van de twijfel~\autocite{zwemfed2025}. Daarnaast komen soms ook foute beslissingen voor.
 
@@ -108,6 +108,16 @@ Het systeem wordt geëvalueerd op een testset die niet gebruikt werd voor het tr
 
 Voor de laatste maatstaf beoordelen enkele keerpuntrechters de testset manueel op normale snelheid, om de omstandigheden van een echte wedstrijd na te bootsen. Zo wordt duidelijk waar beide van elkaar verschillen en waar ze overeenkomen. Dit beantwoordt rechtstreeks de hoofdonderzoeksvraag.
 
+\subsection{Planning en tijdsinschatting}
+\label{ssec:planning}
+Het onderzoek wordt uitgevoerd over een periode van zestien weken, figuur~\ref{fig:gantt} toont de planning per fase. Enkele fasen overlappen bewust, het labelen van de data start zodra de eerste opnames beschikbaar zijn, en het schrijven van de bachelorproef loopt gedurende het hele onderzoek mee. Week~14 is voorzien als buffer voor vertragingen, bijvoorbeeld bij het verkrijgen van toestemmingen of bij het finetunen van de modellen. Het grootste risico voor de planning is de dataverzameling, omdat die afhangt van de beschikbaarheid van het zwembad, de zwemmers en de keerpuntrechters. Daarom worden de nodige toestemmingen al vóór de start van het onderzoek aangevraagd.
+
+\begin{figure}
+  \centering
+  \includegraphics[width=0.49\textwidth]{gantt.png}
+  \caption{Gantt-schema van de planning, met de geschatte werklast per taak.}
+  \label{fig:gantt}
+\end{figure}
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
@@ -128,5 +138,5 @@ De belangrijkste verwachting is dat het systeem en de keerpuntrechters het eens 
 Dit onderzoek levert een meerwaarde op voor twee doelgroepen:
 \begin{itemize}
     \item Zwemfederaties en juryleden krijgen een betaalbaar en verklaarbaar hulpmiddel om correcte beslissingen te nemen bij keerpunten, ook op club- en regionale wedstrijden waar dure videosystemen ontbreken. Het systeem is bedoeld als ondersteuning van de keerpuntrechters, niet als vervanging.
-    \item Trainers en zwemmers kunnen het systeem op training gebruiken om hun keerpunttechniek te verbeteren en diskwalificaties te voorkomen. Op trainingen kan het systeem in slechts één baan geïnstalleerd worden, waardoor de kost nog verder daalt.
+    \item Trainers en zwemmers kunnen het systeem ook tijdens trainingen inzetten om de keerpunttechniek te verbeteren en zo diskwalificaties te vermijden. Omdat het voor trainingsdoeleinden volstaat om één baan uit te rusten, blijft de kost bovendien beperkt.
 \end{itemize}
