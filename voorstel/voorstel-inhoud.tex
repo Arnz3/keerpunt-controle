@@ -92,12 +92,41 @@ Als eerste wordt het systeem opgesplits in een pipeline met vier taken.
 Als alternatief op de regelgebaseerde aanpak wordt een end-to-end classificatie model getraind die rechtstreeks bepaald als een schoolslagkeerpunt reglementair is of niet. Hiervoor wordt een volledig convolutioneel neuraal netwerk opgesteld om het trainen vlot te laten verlopen. Beide aanpakken worden op dezelfde test-set vergeleken op nauwkeurigheid, op de hoeveelheid trainingsdata die ze nodig hebben, op inference time en ook op explainability. Dat laatste is belangrijk omdat een official moet kunnen begrijpen waarom het systeem keerpunten afkeurt. 
 
 \subsection{Evaluatie}
+Het systeem wordt geëvalueerd op een testset die niet gebruikt werd voor het trainen of finetunen van het systeem. Hierbij worden voor verschillende aspecten verschillende maatstaven gebruikt.
+\begin{center}
+    \begin{tabular}{ l | r}
+        \hline 
+        Aspect & Maatstaf \\ \hline
+        Classificatie & precision, recall, F1-score en confusion matrix \\ \hline
+        Timing & Mean absolute error (MAE in ms) tussen het gemeten en werkelijk tijdsverschil tussen beide handen \\ \hline
+        Overeenstemming met mensen & Cohen's kappa test tussen het systeem en ervaren keerpuntrechters \autocite{Cohen1960}
+    \end{tabular}{ l | r}
 
-\subsection{Rapportering}
+\end{center}
 
+Voor de laatste maatstaaf beoordelen enkele keerpuntrechters manueel de testset op normale snelheid, om de omstandigheden van een echte wedstrijd na te bootsen. Zo weten we dat het systeem op een zelfde manier reageert als dat een keerpuntrechter zou reageren. Dit beantwoordt de hoofdonderzoeksvraag rechtstreeks.
 
 
 %---------- Verwachte resultaten ----------------------------------------------
 \section{Verwacht resultaat, conclusie}%
-\label{sec:verwachte_resultaten}
+\label{sec:verwachte_resultaten_conlusie}
+
+\subsection{Verwachte resultaten}
+Op basis vand de literatuur en gekozen aanpak worden de volgende resultaten verwacht.
+
+De onderwatercamera aan de keerpunt muur levert naar verwachting de beste resultaten op, omdat het zicht het minst beperkt wordt door spatwater en luchtbellen. De camera boven het water kan als nuttige aanvulling worden gezien wanneer een zwemmer bijvoorbeeld bovenwater aantikt. Wat de framerate beterft, wordt verwacht dat een 60fps voldoende is om duidelijke fouten te herkennen. Kleinere tijdsverschillen worden dan beschouwd als samen aantikken. 
+
+Er wordt vewacht dat het systeem duidelijke overtredingen, zoals aantikken met één hand of met op elkaar gestapelde handen, met hoge precision en recall herkent. Bij overtredingen tegen de gelijktijdig hangt de nauwkeurigheid sterk af van de grootte van het tijdsverschil. Grote verschillen worden goed gedetecteerd maar kleinere verschillen zullen onzekere antwoorden geven. 
+
+Verwacht wordt dat de regelgebaseerde aanpak het beter doet dan het end-to-end videomodel. Dit omdat er weinig trainingsdata is en deze aanpak beter verklaarbaar is. Het end-to-end model kan wel beter zijn indien de handen slecht zichtbaar zijn. 
+
+De belangrijkste verwachting is dat het systeem en keerpuntrechters het eens zijn over duidelijke gevallen. Maar dat het systeem kleinere tijdsverschillen opmerkt die official soms missen. Als deze kleine verschillen daatwerkelijk ook bestraft worden is dan een keuze van de officials. Omgekeerd zal een keerpuntrechter waarschijnlijk beter scoren bij een geval waar veel spatwater en slecht zicht is op het keerpunt. De verwachte overeenstemming is dus hoog voor duidelijke gevallen en lager voor twijfelgevallen.
+
+\subsection{Meerwaarde}
+Dit onderzoek levert een meerwaarde voor 2 doelgroepen. 
+\begin{itemize}
+    \item Zwemfederaties en juryleden krijgen een betaalbaar en verklaarbaar hulpmiddelen om correcte beslissingen te maken bij keerpunten, ook op club- en regionale wedstrijden waar dure videosystemen ontbreken. Het systeem is bedoeld als ondersteuning van de keerpuntrechters niet vervanging.
+    \item Trainers en zwemmers kunnen het syteem op training gebruiken om techniek van keerpunten te verbeteren en diskwalificaties te voorkomen. Op trainingen kan het systeem geinstaleert worden in slechts één baan waardoor de kost nog meer naar benenden gaat. 
+\end{itemize}
+
 
