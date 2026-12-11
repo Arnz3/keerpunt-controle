@@ -1,29 +1,29 @@
 % !TeX root = CuyversArno-BPvoorstel.tex
 %---------- Inleiding ---------------------------------------------------------
 
-% TODO: Is dit voorstel gebaseerd op een paper van Research Methods die je
-% vorig jaar hebt ingediend? Heb je daarbij eventueel samengewerkt met een
-% andere student?
-% Zo ja, haal dan de tekst hieronder uit commentaar en pas aan.
-
-%\paragraph{Opmerking}
-
-% Dit voorstel is gebaseerd op het onderzoeksvoorstel dat werd geschreven in het
-% kader van het vak Research Methods dat ik (vorig/dit) academiejaar heb
-% uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
-% 
-
 \section{Inleiding}%
 \label{sec:inleiding}
-Bij een zwemwedstrijd bepalen niet alleen de eindtijden de uitslag, maar ook als de zwemmer zich tijdens de race aan de regelementen houdt. Keerpunten zijn hierbij belangrijke momenten, hierbij keert de zwemmer zich op het einde van het bad om zo terug te zwemmen. Daardoor is een grote marge voor fouten, vaak onopzettelijk en heel minimaal. Het zwemregelement schrijft dat bij schoolslag en vlinderslag de handen gescheiden en gelijktijdig de muur moeten aantikken, op, boven of onder het water. \autocite{zwemfed2025} 
+Bij een zwemwedstrijd bepalen niet alleen de eindtijden de uitslag, maar ook of de zwemmer zich tijdens de race aan de reglementen houdt. Keerpunten zijn hierbij belangrijke momenten: de zwemmer keert zich aan het einde van het bad om terug te zwemmen. Daardoor is er een grote marge voor fouten, vaak onopzettelijk en heel minimaal. Het zwemreglement schrijft voor dat bij schoolslag en vlinderslag de handen gescheiden en gelijktijdig de muur moeten aantikken, op, boven of onder het water~\autocite{zwemfed2025}.
 
-Of het keerpunt reglementair verloopt wordt bewaakt door de keerpuntrechter in elke baan. Deze kijken vanaf de kant met het blote oog mee. Dat is geen gemakkelijke taak want de aantik duurt maar een fractie van een seconde. Daarnaast gebeurt dit meestal onderwater en is het zicht onduidelijk door de reflectie op het wateroppervlak. Bovendien zijn er bij amateur wedstrijden meestal maar één of twee keerpuntrechters aanwezig door een tekort aan vrijwilligers. Deze kunnen onmogelijk bij een nek aan nek race elke baan observeren. 
+Of het keerpunt reglementair verloopt, wordt bewaakt door de keerpuntrechters, van wie er normaal één per twee banen aanwezig is~\autocite{zwemfed2025}. Zij kijken vanaf de kant met het blote oog mee. Dat is geen gemakkelijke taak, want de aantik duurt maar een fractie van een seconde. Daarnaast gebeurt dit meestal onder water en is het zicht onduidelijk door de reflectie op het wateroppervlak. Bovendien zijn er bij amateurwedstrijden meestal maar één of twee keerpuntrechters aanwezig door een tekort aan vrijwilligers. Zij kunnen bij een nek-aan-nekrace onmogelijk elke baan observeren.
 
-Een dyskwalificatie moet gebaseerd zijn op wat een official heeft waargenomen, bij twijfel krijgt de zwemmer het voordeel \autocite{zwemfed2025}. Hierdoor blijven twijfelachtige overtredingen onbestraft, terwijl ook onterechte diskwalificaties voorkomen door onervaren officials. Video review kan dit opvangen maar daarvoor moet de wedstrijd gecapteert worden wat bij amateurwedstrijden meestal niet het geval is. 
+Een diskwalificatie moet gebaseerd zijn op wat een official heeft waargenomen; bij twijfel krijgt de zwemmer het voordeel~\autocite{zwemfed2025}. Hierdoor blijven twijfelachtige overtredingen onbestraft, terwijl er ook onterechte diskwalificaties voorkomen door onervaren officials. Videoreview kan dit opvangen, maar daarvoor moet de wedstrijd gefilmd worden, wat bij amateurwedstrijden meestal niet het geval is.
 
-In andere sporten hebben dergelijke systemen de beslissingen van scheidsrechters verbeterd. Na de invoering van de VAR in het voetbal is het aantal correcte beslissingen gestegen naar bijna 100\% \autocite{Spitz2021}. Momenteel worden computervisie systemen bij het zwemmen enkel gebruikt om prestaties te verbeteren \autocite{Hall2020}.
+In andere sporten hebben dergelijke systemen de beslissingen van scheidsrechters verbeterd. Na de invoering van de VAR in het voetbal is het aantal correcte beslissingen gestegen naar bijna 99\%~\autocite{Spitz2021}. Momenteel worden computervisiesystemen bij het zwemmen enkel gebruikt om prestaties te verbeteren~\autocite{Hall2020}.
 
-Deze bachelorproef wil onderzoeken als dit gebruikt kan worden om het naleven van de regels te analyseren. De concrete onderzoeksvraag luid: *Hoe nauwkeurig kan een computer-vision-systeem onregelmatige keerputnen bij schoolslag detecteren*. Het onderzoek beperkt zich bewust tot het schoolslagkeerpunt, omdat de fout daar duidelijk meetbaar is, aantikken met twee handen of gelijktijdig.
+Deze bachelorproef wil onderzoeken of dit gebruikt kan worden om het naleven van de regels te analyseren. De concrete onderzoeksvraag luidt: \emph{Hoe nauwkeurig kan een computer-vision-systeem op basis van videobeelden onreglementaire keerpunten bij schoolslag detecteren?} Het onderzoek beperkt zich bewust tot het schoolslagkeerpunt, omdat de fout daar duidelijk meetbaar is: aantikken met twee handen, gescheiden en gelijktijdig.
+
+Dit wordt onderzocht aan de hand van de volgende deelvragen:
+\begin{itemize}
+    \item Welke regels van de Vlaamse Zwem Federatie gelden bij keerpunten, en hoe worden “gelijktijdig” en “gescheiden” officieel geïnterpreteerd?
+    \item Hoe werkt een keerpuntrechter vandaag, en waar zit de grootste kans op fouten of discussie?
+    \item Welke keerpuntfouten komen het vaakst voor op Belgische wedstrijden?
+    \item Aan welke voorwaarden moet een ondersteunend systeem voldoen om aanvaard te worden?
+    \item Hoe goed werken bestaande pose-estimation-modellen op zwemmers?
+    \item Welke camera, camerapositie en welke framerate zijn nodig om een aantik betrouwbaar te registreren?
+    \item Word één enkel end-to-end model gebruikt of gebruiken we beter meerdere modellen met verschillende functies?
+    \item In welke mate komen de beslissingen van het systeem overeen met die van ervaren keerpuntrechters?
+\end{itemize}
 
 %---------- Stand van zaken ---------------------------------------------------
 
@@ -32,80 +32,81 @@ Deze bachelorproef wil onderzoeken als dit gebruikt kan worden om het naleven va
 
 \subsection{Reglementair kader}
 \label{ssec:reglementair_kader}
-De regelementen voor zwemwedstrijden worden internationaal vastgelegd door World Aquatics.In Vlaanderen wordt dit overgenomen door het Vlaams sportcomité met enkele aanvullingen en uitzonderingen \autocite{zwemfed2025}. Voor schoolslag en vlinderslag geldt dezelfde regel bij keerputnen en aankomsten, de aantik gebeurt met beide handen, gescheiden en gelijktijdig, op, boven of onder het water. De Vlaamse aanvullingen verduidelijken dat gescheiden betekent dat de handen niet op elkaar gestapeld mogen zijn. Het is ook niet noodzakelijk dat er ruimte tussen de handen te zien is. Wat is gelijktijdig precies inhoudt, wordt niet in een tijdsmarge uitgedrukt \autocite{zwemfed2025}.
+De reglementen voor zwemwedstrijden worden internationaal vastgelegd door World Aquatics. In Vlaanderen worden ze overgenomen door het Vlaams sportcomité, met enkele aanvullingen en uitzonderingen~\autocite{zwemfed2025}. Voor schoolslag en vlinderslag geldt dezelfde regel bij keerpunten en aankomsten: de aantik gebeurt met beide handen, gescheiden en gelijktijdig, op, boven of onder het water. De Vlaamse aanvullingen verduidelijken dat gescheiden betekent dat de handen niet op elkaar gestapeld mogen zijn. Het is ook niet noodzakelijk dat er ruimte tussen de handen te zien is. Wat gelijktijdig precies inhoudt, wordt niet in een tijdsmarge uitgedrukt~\autocite{zwemfed2025}.
 
-Een waarneming van een jurylid is aan strikte voorwaarden gebonden. Het regelement stelt dat een diskwalificatie van een zwemmer gebaseerd moet zijn op een persoonlijke waarneming van een jurylid. Een overtredingen wordt alleen gemeld bij 100\% zekerheid, bij een twijfel geval krijgt de zwemmer altijd het voordeel van de twijfel \autocite{zwemfed2025}. Daarnaast komen soms ook foute beslissingen voor.
+Een waarneming van een jurylid is aan strikte voorwaarden gebonden. Het reglement stelt dat een diskwalificatie van een zwemmer gebaseerd moet zijn op een persoonlijke waarneming van een jurylid. Een overtreding wordt alleen gemeld bij 100\% zekerheid; bij een twijfelgeval krijgt de zwemmer altijd het voordeel van de twijfel~\autocite{zwemfed2025}. Daarnaast komen soms ook foute beslissingen voor.
 
-Videoreview kan deze fouten opvangen, maar is beperkt beschikbaar. In Amerika worden enkel zeer nauwkeurige systemen gebruikt die geleverd worden door profesionele firmas. Deze systemen worden ook enkel maar ingezet op grote wedstrijden, zoals Olympische Spelen \autocite{KingAquatic}. Ook de NCAA laat sinds 2025 real-time video met onderwatercamera's toe om overtredingen vast te stellen. Er is dus een groeiende bereidheid om technologie te gebruiken, maar voor het brede publiek bestaat nog geen betaalbare oplossing.
+Videoreview kan deze fouten opvangen, maar is beperkt beschikbaar. In de Verenigde Staten worden enkel zeer nauwkeurige systemen gebruikt die geleverd worden door professionele firma's. Deze systemen worden ook enkel ingezet op grote wedstrijden, zoals de Olympische Spelen~\autocite{KingAquatic}. Ook de NCAA laat sinds 2025 real-time video met onderwatercamera's toe om overtredingen vast te stellen. Er is dus een groeiende bereidheid om technologie te gebruiken, maar voor het brede publiek bestaat nog geen betaalbare oplossing~\autocite{NCAA2025}.
 
 \subsection{Technologische ondersteuning bij het jureren in andere sporten}
-In andere sporten is technologische ondersteuning bij het jureren al ingeburgerd. De bekendste toepassing is de Video Assistent Referee (VAR) in het voetbal. In een study van 2195 wedstrijden in 13 landen Stelden \textcite{Spitz2021} vast dat de nauwkeurigheid van beslissingen steeg van 92,1\% naar 98,3\%.  
+In andere sporten is technologische ondersteuning bij het jureren al ingeburgerd. De bekendste toepassing is de Video Assistant Referee (VAR) in het voetbal. In een studie van 2195 wedstrijden in 13 landen stelden \textcite{Spitz2021} vast dat de nauwkeurigheid van beslissingen steeg van 92,1\% naar 98,3\%.
 
-Tegelijk toont een onderzoek van de Universiteit van Bath met 3D motion capture aan dat deelnemers het moment waarop de bal getrapt werd gemiddeld 132 milliseconden te laat inschatten. Zo werd ook aangetoont dat cameras met een hogere framerate de nauwkeurigheid verbeteren \autocite{Sol2022}. Voor een regel die over tegelijktijdigheid gaat, zoals het schoolslagkeerpunt, is de framerate van de camera dus een belangrijke ontwerpkeuze.
+Tegelijk toont een onderzoek van de Universiteit van Bath met 3D-motion capture aan dat deelnemers het moment waarop de bal getrapt werd gemiddeld 132 milliseconden te laat inschatten. Dezelfde studie suggereerde dat camera's met een hogere framerate de nauwkeurigheid zouden verbeteren~\autocite{Sol2022}. Voor een regel die over gelijktijdigheid gaat, zoals het schoolslagkeerpunt, is de framerate van de camera dus een belangrijke ontwerpkeuze.
 
 \subsection{Computer vision in het zwemmen}
-\subsubsection{Detectie en Tracking}
-Video analyse wordt in het zwemmen al lang gebruikt, maar worden meestal nog met de hand bijgehouden. \textcite{Hall2020} wijzen erop dat de statistieken die coaches gebruiken, zoals slaglengte en snelheid, meestal uit manuele analyse van video komen. Met DeepDASH stellen ze een deeplearning systeem voor dat deze analyse automatiseert. Waaronder het detecteren van het hoofd, startframe van de slag, tracken van de zwemmer gedurende de hele race en de positie van het hoofd mappen in de 3D zwembad ruimte. Het is eens systeem van 2 fases, waar in beide fase een volledig convolutioneel neural network wordt gebruikt. Een vergelijkbaar systeem is dat van \textcite{Woinoski2021} waar de slagfrequentie van de zwemmer wordt geanalyseert vanuit een bovenaanzicht. Technieken in deze papers kunnen gebruikt worden als basis voor dit onderzoek.
+\subsubsection{Detectie en tracking}
+Videoanalyse wordt in het zwemmen al lang gebruikt, maar gebeurt meestal nog met de hand. \textcite{Hall2020} wijzen erop dat de statistieken die coaches gebruiken, zoals slaglengte en snelheid, meestal uit manuele analyse van video komen. Met DeepDASH stellen ze een deep-learningsysteem voor dat deze analyse automatiseert, waaronder het detecteren van het hoofd, het bepalen van het startframe van de slag, het tracken van de zwemmer gedurende de hele race en het mappen van de positie van het hoofd in de 3D-ruimte van het zwembad. Het is een systeem met twee fasen, waarbij in beide fasen een volledig convolutioneel neuraal netwerk wordt gebruikt. Een vergelijkbaar systeem is dat van \textcite{Woinoski2021}, waarin de slagfrequentie van de zwemmer vanuit een bovenaanzicht wordt geanalyseerd. Technieken uit deze papers kunnen als basis dienen voor dit onderzoek.
 
-\subsubsection{Pose estimation modellen}
-Voor een analyse van de handen is het analyseren van de slagfrequentie of tracking van de zwemmer niet genoeg. Er moet een schatting gemaakt worden van hoe de zwemmer in het water ligt met behulp van zogenaamde pose estimation modellen. Dat is in het water moeilijk door reflecties, spatwater en luchtbellen. Bovendien was er lange tijd geen pulbieke dataset beschikbaar van zwemmers in het water om deze modellen op te trainen. \textcite{Fiche2023} pakten dit probleem aan door een syntetische dataset te creeren van 11 520 videos en 3.4 miljoen frames met annotaties. Daarna gebruikten ze deze dataset om ViTPose, een bestaant pose estimation model, te finetunen voor zwemmers. Dit model was dan ook meer accuraat op het inschatten van het skelet van zwemmers. \autocite{Fiche2023}
+\subsubsection{Modellen voor pose estimation}
+Voor een analyse van de handen is het analyseren van de slagfrequentie of het tracken van de zwemmer niet genoeg. Er moet een schatting gemaakt worden van hoe de zwemmer in het water ligt, met behulp van zogenaamde pose-estimationmodellen. Dat is in het water moeilijk door reflecties, spatwater en luchtbellen. Bovendien was er lange tijd geen publieke dataset van zwemmers in het water beschikbaar om deze modellen op te trainen. \textcite{Fiche2023} pakten dit probleem aan door een synthetische dataset te creëren van 11.520 video's en 3,4 miljoen frames met annotaties. Daarna gebruikten ze deze dataset om ViTPose, een bestaand pose-estimationmodel, te finetunen voor zwemmers. Dit model was dan ook nauwkeuriger in het inschatten van het skelet van zwemmers~\autocite{Fiche2023}.
 
 \subsubsection{Analyse van keerpunten}
-In de literatuur kregen de keerpunten vooral aandacht om de prestaties te verbeteren. \textcite{Chakravorti2012} combineerden een druk gevoelige mat met beeld analyse via computer vision modellen om de contacttijd van de zwemmers met de muur te optimaliseren bij tuimelkeerpunten. Daarnaast werden posititie en kracht ook geanalyseert met behulp van de druk gevoelige mat. \textcite{Tran2026} gebruikten dan eerder weer drone beelden om af te leiden hoe de zwemmer reageert met de muur. Sytemen met trackers zijn kunnen ook het keerpunt analyseren maar zijn verboden op wedstrijden en zeggen niets over de positie van de handen \autocite{zwemfed2025}.
+In de literatuur kregen keerpunten vooral aandacht met het oog op het verbeteren van prestaties. \textcite{Chakravorti2012} combineerden een drukgevoelige mat met beeldanalyse via computer vision om de contacttijd van zwemmers met de muur te meten bij tuimelkeerpunten. Daarnaast werden ook de positie en de kracht geanalyseerd met behulp van de drukgevoelige mat. \textcite{Tran2026} gebruikten dan weer dronebeelden om af te leiden hoe de zwemmer interageert met de muur. Systemen met trackers kunnen ook het keerpunt analyseren, maar zijn verboden op wedstrijden en zeggen niets over de positie van de handen~\autocite{zwemfed2025}.
+
+\subsection{Synthese}
+\label{ssec: synthese}
+Uit de literatuur blijken drie zaken. Ten eerste is de regel voor het schoolslagkeerpunt duidelijk geformuleerd, maar wordt hij in de praktijk beperkt door wat een keerpuntrecter met het blote oog kan waarnemen. Omdat de zwemmer bij twijf het voordeel krijgt, blijven subtiele overtredingen onbestraft~\autocite{zwemfed2025}. Ten tweede toont het voetbal aan dat technologische ondersteuning de nauwkeurigheid van scheidsrechters sterk verbetert~\autocite{Spitz2021}, op voorwaarde dat de framerate van de cameras hoog genoeg is~\autocite{Sol2022}.Ten derde is de technologie al beschikbaar om deze oplossing uit te werken, zwemmers kunnen automatisch gedetecteerd en gevolgd worden~\autocite{Hall2020,Woinoski2021}. Daarnaast betaan er ook al pose-estimationmodellen die de pose van een zwemmer kunnen benaderen~\autocite{Fiche2023}.
+
+Al het besproken onderzoek naar computer vision in het zwemmen richt zich echter op prestatie-analyse, zoals snelheid en houding in het water~\autocite{Hall2020,Chakravorti2012,Tran2026}. Dit onderzoek wil deze bestaande bouwstenen combineren om tot een systeem die onreglementaire schoolslagkeerpunten detecteert, en dat systeem vergelijken met menselijke keerpuntrechters.
 
 
 %---------- Methodologie ------------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
-Dit onderzoek is een experimenteeVjl onderzoek met een proof of concept. Het combineert een literatuurstudie met verzamelen van eigen data en het ontwikkelen van een computervisie model. Achteraf vergelijken we de keuzes van het model met wat een keerpuntrechter zou beslissen. Het onderzoek is opgesplits in verschillende fases.
+Dit onderzoek is een experimenteel onderzoek met een proof of concept. Het combineert een literatuurstudie met het verzamelen van eigen data en het ontwikkelen van een computervisiemodel. Achteraf vergelijken we de beslissingen van het model met wat een keerpuntrechter zou beslissen. Het onderzoek is opgesplitst in verschillende fasen.
 
 \subsection{Verdiepende literatuurstudie}
-De literatuurstudie uit hoofdstuk 2 wordt uitgebreidt. Vooraleer we aan dit onderzoek uitvoeren kunnen we enkele vragen als deels of volledig beantwoorden aan de hand van een literatuurstudie. Eerst en vooral moet de defintie van een foutief schoolslagkeerpunt goed vastlegd worden. Een interview met een ervaren official zal hier zeker van pas komen. Ondervindingen uit andere studies kunnen ons op weg helpen hoe we de camera het best plaatsen. Limieten en voordelen van andere systemen moeten grondig onderzocht worden zodat we een goed architectuur kunnen samenstellen voor het systeem.
+De literatuurstudie uit hoofdstuk~\ref{sec:literatuurstudie} wordt uitgebreid. Vooraleer we dit onderzoek uitvoeren, kunnen we enkele vragen al deels of volledig beantwoorden aan de hand van een literatuurstudie. Eerst en vooral moet de definitie van een foutief schoolslagkeerpunt goed vastgelegd worden. Een interview met een ervaren official zal hierbij zeker van pas komen. Bevindingen uit andere studies kunnen ons op weg helpen om de camera zo goed mogelijk te plaatsen. De beperkingen en voordelen van andere systemen moeten grondig onderzocht worden, zodat we een goede architectuur voor het systeem kunnen samenstellen.
 
-\subsection{Camera opstelling en dataverzameling}
-Eerst worden testopnames gemaakt om de camerapositie en de framerate te bepalen. Drie configurties worden vergeleken, onder het water, boven het water en een camera schuin boven het water aan de zijkant. Daarbij worden framerates van 30, 60, 120 en 240 fps getest. Er wordt gewerkt met betaalbare actiecameras, zodat het systeem ook haalbaar blijft voor clubs.
+\subsection{Camera-opstelling en dataverzameling}
+Eerst worden testopnames gemaakt om de camerapositie en de framerate te bepalen. Drie configuraties worden vergeleken: onder water, boven water en een camera schuin boven het water aan de zijkant. Daarbij worden framerates van 30, 60, 120 en 240 fps getest. Er wordt gewerkt met betaalbare actiecamera's, zodat het systeem ook haalbaar blijft voor clubs.
 
-Zwemmers van een club voeren daarna een reeks schoolslagkeerpunten uit.
+Zwemmers van een club voeren daarna een reeks schoolslagkeerpunten uit:
 \begin{itemize}
-    \item Reglementaire keerpunten
-    \item aantikken met één hand
-    \item aantikken met op elkaar gestapelde handen
-    \item niet gelijktijdig aantikken met klein en groot tijdsverschil
+    \item reglementaire keerpunten;
+    \item aantikken met één hand;
+    \item aantikken met op elkaar gestapelde handen;
+    \item niet-gelijktijdig aantikken, met een klein en een groot tijdsverschil.
 \end{itemize}
 
-Door de fouten te laten naspelen ontstaat een evenwichtige dataset, ondanks dat de echte fouten in wedstrijden zeldzaam zijn. Elke opname wordt frame per frame gelabeld met behulp van een labelling tool. Enkele frames worden handmatig gelabelled, daarna proberen we de rest automatisch te laten labelen door geavanceerde modellen.
+Door de fouten te laten naspelen ontstaat een evenwichtige dataset, ook al zijn echte fouten in wedstrijden zeldzaam. Elke opname wordt frame per frame gelabeld met behulp van een labelingtool. Enkele frames worden handmatig gelabeld; daarna proberen we de rest automatisch te laten labelen door geavanceerde modellen.
 
-Alle beelden worden veilig opgeslagen en enkel gebruikt binnen dit onderzoek, in overeenstemming met de AVG. De zwemmer, de club en het zwembad geven op voorhand toestemming
+Alle beelden worden veilig opgeslagen en enkel gebruikt binnen dit onderzoek, in overeenstemming met de AVG. De zwemmers, de club en het zwembad geven op voorhand toestemming.
 
 
-\subsection{Ontwikkelen van een proof of Concept}
-Het syteem wordt gebouwt als pipeline in Python. Op deze manier kunnen we het model of modellen makkelijk opnieuw trainen indien de data veranderd. Er worden 2 methoden vergeleken. 
+\subsection{Ontwikkelen van een proof of concept}
+Het systeem wordt gebouwd als pipeline in Python. Op deze manier kunnen we het model of de modellen makkelijk opnieuw trainen wanneer de data verandert. Er worden twee methoden vergeleken.
 
-Als eerste wordt het systeem opgesplits in een pipeline met vier taken. 
+Eerst wordt het systeem opgesplitst in een pipeline met vier taken:
 \begin{enumerate}
-    \item Eerst en vooral het tracken en detecteren van de zwemmer bij de muur, met een objectdetector zoals YOLO. Ten slotte hoeft het model enkel maar te controleren als er een zwemmer een keerpunt doet.
-    \item Daarna doen we een pose estimation van de bovenste ledematen, met nadruk op de keypoints die de polsen en handen voorstellen. Er wordt vertrokken van een vooraf getrained model zoals opnieuw YOLO of ViTPose en onderzocht als we dit model kunnen finetunen op SwimXYZ en een deel op eigen data \autocite{Fiche2023}.
-    \item Vervolgens word per hand het frame bepaald waarbij deze de muur raakt, op basis van de positie van de keypoints ten opzichte van de lijn van de muur in combinatie met snelheid. 
-    \item Als laatste wordt het tijdsverschil berekend tussen de twee aanraakmomenten en vergelijken met een threshold. De afstand tussen beide handen bepaalt of ze gescheiden zijn. Het systeem geeft een beslissing met de uitleg waarom deze beslissing werd genomen.
+    \item Eerst en vooral het detecteren en tracken van de zwemmer bij de muur, met een objectdetector zoals YOLO. Zo hoeft het model enkel te controleren of een zwemmer een keerpunt maakt.
+    \item Daarna volgt een pose estimation van de bovenste ledematen, met de nadruk op de keypoints van de polsen en handen. Er wordt vertrokken van een voorgetraind model, zoals opnieuw YOLO of ViTPose, en onderzocht of dit model gefinetuned kan worden op SwimXYZ en op een deel van de eigen data~\autocite{Fiche2023}.
+    \item Vervolgens wordt per hand het frame bepaald waarin deze de muur raakt, op basis van de positie van de keypoints ten opzichte van de lijn van de muur, in combinatie met de snelheid.
+    \item Als laatste wordt het tijdsverschil tussen de twee aanraakmomenten berekend en vergeleken met een drempelwaarde. De afstand tussen beide handen bepaalt of ze gescheiden zijn. Het systeem geeft een beslissing, met uitleg over waarom die beslissing werd genomen.
 \end{enumerate}
 
-\subsection{Vergelijking van aanpak}
-Als alternatief op de regelgebaseerde aanpak wordt een end-to-end classificatie model getraind die rechtstreeks bepaald als een schoolslagkeerpunt reglementair is of niet. Hiervoor wordt een volledig convolutioneel neuraal netwerk opgesteld om het trainen vlot te laten verlopen. Beide aanpakken worden op dezelfde test-set vergeleken op nauwkeurigheid, op de hoeveelheid trainingsdata die ze nodig hebben, op inference time en ook op explainability. Dat laatste is belangrijk omdat een official moet kunnen begrijpen waarom het systeem keerpunten afkeurt. 
+\subsection{Vergelijking van de aanpakken}
+Als alternatief voor de regelgebaseerde aanpak wordt een end-to-end classificatiemodel getraind dat rechtstreeks bepaalt of een schoolslagkeerpunt reglementair is of niet. Hiervoor wordt een convolutioneel neuraal netwerk opgesteld dat de beelden frame per frame analyseert. Beide aanpakken worden op dezelfde testset vergeleken op nauwkeurigheid, op de hoeveelheid trainingsdata die ze nodig hebben, op inference time en op explainability. Dat laatste is belangrijk, omdat een official moet kunnen begrijpen waarom het systeem een keerpunt afkeurt.
 
 \subsection{Evaluatie}
-Het systeem wordt geëvalueerd op een testset die niet gebruikt werd voor het trainen of finetunen van het systeem. Hierbij worden voor verschillende aspecten verschillende maatstaven gebruikt.
-\begin{center}
-    \begin{tabular}{ l | r}
-        \hline 
-        Aspect & Maatstaf \\ \hline
-        Classificatie & precision, recall, F1-score en confusion matrix \\ \hline
-        Timing & Mean absolute error (MAE in ms) tussen het gemeten en werkelijk tijdsverschil tussen beide handen \\ \hline
-        Overeenstemming met mensen & Cohen's kappa test tussen het systeem en ervaren keerpuntrechters \autocite{Cohen1960}
-    \end{tabular}{ l | r}
+Het systeem wordt geëvalueerd op een testset die niet gebruikt werd voor het trainen of finetunen van het systeem. Hierbij worden voor verschillende aspecten verschillende maatstaven gebruikt:
+\begin{itemize}
+    \item \textbf{Classificatie:} precision, recall, F1-score en confusion matrix.
+    \item \textbf{Timing:} mean absolute error (MAE, in ms) tussen het gemeten en het werkelijke tijdsverschil tussen beide handen.
+    \item \textbf{Overeenstemming met mensen:} Cohen's kappa tussen het systeem en ervaren keerpuntrechters~\autocite{Cohen1960}.
+\end{itemize}
 
-\end{center}
-
-Voor de laatste maatstaaf beoordelen enkele keerpuntrechters manueel de testset op normale snelheid, om de omstandigheden van een echte wedstrijd na te bootsen. Zo weten we dat het systeem op een zelfde manier reageert als dat een keerpuntrechter zou reageren. Dit beantwoordt de hoofdonderzoeksvraag rechtstreeks.
+Voor de laatste maatstaf beoordelen enkele keerpuntrechters de testset manueel op normale snelheid, om de omstandigheden van een echte wedstrijd na te bootsen. Zo wordt duidelijk waar beide van elkaar verschillen en waar ze overeenkomen. Dit beantwoordt rechtstreeks de hoofdonderzoeksvraag.
 
 
 %---------- Verwachte resultaten ----------------------------------------------
@@ -113,21 +114,19 @@ Voor de laatste maatstaaf beoordelen enkele keerpuntrechters manueel de testset 
 \label{sec:verwachte_resultaten_conlusie}
 
 \subsection{Verwachte resultaten}
-Op basis vand de literatuur en gekozen aanpak worden de volgende resultaten verwacht.
+Op basis van de literatuur en de gekozen aanpak worden de volgende resultaten verwacht.
 
-De onderwatercamera aan de keerpunt muur levert naar verwachting de beste resultaten op, omdat het zicht het minst beperkt wordt door spatwater en luchtbellen. De camera boven het water kan als nuttige aanvulling worden gezien wanneer een zwemmer bijvoorbeeld bovenwater aantikt. Wat de framerate beterft, wordt verwacht dat een 60fps voldoende is om duidelijke fouten te herkennen. Kleinere tijdsverschillen worden dan beschouwd als samen aantikken. 
+De onderwatercamera aan de keerpuntmuur levert naar verwachting de beste resultaten op, omdat het zicht daar het minst beperkt wordt door spatwater en luchtbellen. De camera boven het water kan als nuttige aanvulling dienen, bijvoorbeeld wanneer een zwemmer boven water aantikt. Wat de framerate betreft, wordt verwacht dat 60 fps volstaat om duidelijke fouten te herkennen. Om kleinere tijdsverschillen waar te nemen, is 120 fps of meer nodig.
 
-Er wordt vewacht dat het systeem duidelijke overtredingen, zoals aantikken met één hand of met op elkaar gestapelde handen, met hoge precision en recall herkent. Bij overtredingen tegen de gelijktijdig hangt de nauwkeurigheid sterk af van de grootte van het tijdsverschil. Grote verschillen worden goed gedetecteerd maar kleinere verschillen zullen onzekere antwoorden geven. 
+Er wordt verwacht dat het systeem duidelijke overtredingen, zoals aantikken met één hand of met op elkaar gestapelde handen, met een hoge precision en recall herkent. Bij overtredingen tegen de gelijktijdigheid hangt de nauwkeurigheid sterk af van de grootte van het tijdsverschil. Grote verschillen worden goed gedetecteerd, maar kleinere verschillen zullen minder zekere resultaten geven.
 
-Verwacht wordt dat de regelgebaseerde aanpak het beter doet dan het end-to-end videomodel. Dit omdat er weinig trainingsdata is en deze aanpak beter verklaarbaar is. Het end-to-end model kan wel beter zijn indien de handen slecht zichtbaar zijn. 
+Verwacht wordt dat de regelgebaseerde aanpak het beter doet dan het end-to-end model, omdat er weinig trainingsdata is en deze aanpak beter verklaarbaar is. Het end-to-end model kan wel beter presteren wanneer de handen slecht zichtbaar zijn.
 
-De belangrijkste verwachting is dat het systeem en keerpuntrechters het eens zijn over duidelijke gevallen. Maar dat het systeem kleinere tijdsverschillen opmerkt die official soms missen. Als deze kleine verschillen daatwerkelijk ook bestraft worden is dan een keuze van de officials. Omgekeerd zal een keerpuntrechter waarschijnlijk beter scoren bij een geval waar veel spatwater en slecht zicht is op het keerpunt. De verwachte overeenstemming is dus hoog voor duidelijke gevallen en lager voor twijfelgevallen.
+De belangrijkste verwachting is dat het systeem en de keerpuntrechters het eens zijn over duidelijke gevallen, maar dat het systeem kleinere tijdsverschillen opmerkt die officials soms missen. Of deze kleine verschillen daadwerkelijk ook bestraft worden, is dan een keuze van de officials. Omgekeerd zal een keerpuntrechter waarschijnlijk beter scoren bij een keerpunt met veel spatwater en slecht zicht. De verwachte overeenstemming is dus hoog voor duidelijke gevallen en lager voor twijfelgevallen.
 
 \subsection{Meerwaarde}
-Dit onderzoek levert een meerwaarde voor 2 doelgroepen. 
+Dit onderzoek levert een meerwaarde op voor twee doelgroepen:
 \begin{itemize}
-    \item Zwemfederaties en juryleden krijgen een betaalbaar en verklaarbaar hulpmiddelen om correcte beslissingen te maken bij keerpunten, ook op club- en regionale wedstrijden waar dure videosystemen ontbreken. Het systeem is bedoeld als ondersteuning van de keerpuntrechters niet vervanging.
-    \item Trainers en zwemmers kunnen het syteem op training gebruiken om techniek van keerpunten te verbeteren en diskwalificaties te voorkomen. Op trainingen kan het systeem geinstaleert worden in slechts één baan waardoor de kost nog meer naar benenden gaat. 
+    \item Zwemfederaties en juryleden krijgen een betaalbaar en verklaarbaar hulpmiddel om correcte beslissingen te nemen bij keerpunten, ook op club- en regionale wedstrijden waar dure videosystemen ontbreken. Het systeem is bedoeld als ondersteuning van de keerpuntrechters, niet als vervanging.
+    \item Trainers en zwemmers kunnen het systeem op training gebruiken om hun keerpunttechniek te verbeteren en diskwalificaties te voorkomen. Op trainingen kan het systeem in slechts één baan geïnstalleerd worden, waardoor de kost nog verder daalt.
 \end{itemize}
-
-
